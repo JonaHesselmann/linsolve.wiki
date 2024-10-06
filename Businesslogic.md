@@ -1,162 +1,193 @@
-The Business Logic implements the important code for Calculation and Storing data like the Stores and the Parsers
+The business logic in this project implements the core functionalities for managing the calculation process and storing data, such as stores for dropdowns, mathematical solutions, and optimization problems. It also includes parsers and the logic for handling language and editor features.
 
 # Stores
 
 ## DropdownStore
 
+The **DropdownStore** is responsible for managing the state of dropdowns within the application, such as whether a dropdown is open or closed.
 
-# dropdownStore
+### `dropdownStore`
 
 <a name="useDropdownStore"></a>
 
-## useDropdownStore : <code>StoreDefinition.&lt;&quot;dropdown&quot;, {isOpen: boolean}, {}, {toggleDropdown(): void}&gt;</code>
-This inits the Dropdownstore with the preset state
+## `useDropdownStore` : <code>StoreDefinition.&lt;&quot;dropdown&quot;, {isOpen: boolean}, {}, {toggleDropdown(): void}&gt;</code>
 
-**Kind**: global constant
-## `toggleDropdown()`
+This initializes the **DropdownStore** with the preset state, which includes an `isOpen` flag to indicate whether the dropdown is currently open or closed.
 
-Toggles the State of the Dropdown
+**Kind:** global constant
+
+### `toggleDropdown()`
+
+This function toggles the state of the dropdown between open and closed. It modifies the `isOpen` state of the **DropdownStore**.
+
+---
 
 ## MathematicalSolutionStore
 
-# mathematicalSolutionStore
+The **MathematicalSolutionStore** is responsible for storing and managing data related to mathematical solutions. This store includes logic for solving problems and retrieving data arrays.
+
+### `mathematicalSolutionStore`
+
+<a name="useMathematicalSolution"></a>
 
 ## `export const useMathematicalSolution = defineStore('mathematicalSolution',`
 
-Constructor for the Store
+This is the constructor for the **MathematicalSolutionStore**, which is used to initialize and define the store. It manages the state and actions related to mathematical problem-solving.
 
+### `getRawArray(array)`
 
-## `getRawArray(array)`
+This function returns the given array without modifying it. It is typically used to retrieve and handle raw data before further processing.
 
-Returns the Array
+* **Parameters:** 
+  * `array` — an unchanged array passed as input.
+  
+* **Returns:** 
+  * `*` — the unmodified array.
 
-* **Parameters:** `array` — unchanged Array
-* **Returns:** `*` — - Array
+### `async solveProblem(problemKind, data)`
 
-## `async solveProblem (problemKind, data)`
-
-Solves the Problem
+This asynchronous function is responsible for solving a mathematical problem.
 
 * **Parameters:**
-    * `{String` — Chooses the Solver
-    * `{String` — The Problem to be solved
-* **Returns:** `Promise<void>` — 
+    * `{String}` — `problemKind` specifies the type of problem to be solved, determining which solver to use (e.g., GLPK or Highs).
+    * `{String}` — `data` is the problem data input that needs to be processed and solved.
+    
+* **Returns:** 
+  * `Promise<void>` — the function returns a promise that resolves when the problem has been solved. It does not return the solution directly; other methods may need to be called to access the results.
+
+---
 
 ## UseEditorStore
 
-# useEditorStore
+The **EditorStore** manages data and behavior related to the editor interface, including highlighting and recognizing valid keywords for GMPL (GNU Math Programming Language) syntax.
 
-## Constants
+### Constants
+
+The following constants are used in the **EditorStore** for defining GMPL-specific behavior.
 
 <dl>
 <dt><a href="#gmplKeywords">gmplKeywords</a> : <code>Array.&lt;string&gt;</code></dt>
-<dd><p>valid Keywords</p>
-</dd>
+<dd><p>An array containing all valid GMPL keywords recognized by the editor.</p></dd>
 <dt><a href="#gmplCustomHighlight">gmplCustomHighlight</a> : <code>HighlightStyle</code></dt>
-<dd><p>Constructor</p>
-</dd>
+<dd><p>A constructor function for applying custom highlighting styles to GMPL keywords in the editor.</p></dd>
 </dl>
+
+### `gmplKeywords` : <code>Array.&lt;string&gt;</code>
 
 <a name="gmplKeywords"></a>
 
-## gmplKeywords : <code>Array.&lt;string&gt;</code>
-valid Keywords
+This constant defines an array of valid GMPL keywords. These keywords are highlighted in the editor to assist users with syntax recognition.
 
-**Kind**: global constant  
+**Kind:** global constant  
+
+### `gmplCustomHighlight` : <code>HighlightStyle</code>
+
 <a name="gmplCustomHighlight"></a>
 
-## gmplCustomHighlight : <code>HighlightStyle</code>
-Constructor
+This constructor function defines the custom highlight styles used to emphasize GMPL keywords in the editor. The style makes it easier to work with GMPL code by visually distinguishing key elements.
 
-**Kind**: global constant  
+**Kind:** global constant  
+
+---
+
 ## LanguageStore
 
+The **LanguageStore** handles localization and language settings within the application. It allows users to change the language and manages the current locale settings.
 
-## `export const languageStore = defineStore('i18n',`
+### `export const languageStore = defineStore('i18n',`
 
-Defines a new languageStore
+This defines the **LanguageStore**, which manages the internationalization (i18n) settings for the application. It stores the current language and provides functions for changing the locale.
 
+### `setLocale(locale)`
 
-## `setLocale(locale)`
+This function sets the locale for the application, updating the current language to the one provided.
 
-setter for the locale
+* **Parameters:** 
+  * `locale` — the new locale to switch to (e.g., `en` for English, `fr` for French).
 
- * **Parameters:** `locale` — -the locale to change to
+---
 
-## Optimisationstore
+## OptimisationStore
 
+The **OptimisationStore** is responsible for managing optimization problems, including setting and modifying constraints, bounds, variables, and objective functions.
 
+### `export const useOptimizationStore = defineStore('optimization',`
 
-## `export const useOptimizationStore = defineStore('optimization',`
+This defines the **OptimizationStore**, which manages the state and actions related to solving optimization problems, such as minimization or maximization of an objective function.
 
-Defining a new store to manage the state and actions related to optimization problems
+### `selectedOptimizationLabel(state)`
 
+This function returns a human-readable label for the currently selected optimization type, either "Minimization" or "Maximization."
 
-## `selectedOptimizationLabel(state)`
+* **Parameters:** 
+  * `state` — the current state of the optimization store.
+  
+* **Returns:** 
+  * `string` — the label for the selected optimization type.
 
-Returns a human-readable label for the selected optimization ('Minimization' or 'Maximization')
+### `getObjectiveFunction()`
 
- * **Parameters:** `state` — - State as input
- * **Returns:** `string` — -Human-readable label
+This function returns the constraints in the form of strings, representing the objective function of the problem.
 
-## `getObjectiveFunction()`
+* **Returns:** 
+  * `string` — the objective function as a string.
 
-returns the Constraints as Strings
+### `getProblemBounds()`
 
- * **Returns:** `string` — 
+This function retrieves the bounds of the problem (e.g., upper and lower bounds for variables or constraints).
 
-## `getProblemBounds()`
+* **Returns:** 
+  * `Array` — an array containing the bounds of the problem.
 
-Get Bounds
+### `selectOptimization(option)`
 
- * **Returns:** `Array` — - The bounds of the problem
+This function sets the selected optimization type (either "minimization" or "maximization").
 
-## `selectOptimization(option)`
+* **Parameters:** 
+  * `option` — the chosen optimization type.
 
-Setter for the Option
+### `addVariables(condition)`
 
- * **Parameters:** `option` — the choosen option(valid options are minimization or maximization)
+This function adds variables that are used in the given condition to the optimization problem.
 
-## `addVariables(condition)`
+* **Parameters:** 
+  * `condition` — `String` — the condition string where variables are defined.
 
-Add all Variables that are used in the condition
+### `addBound(upperBound, lowerBound, variable)`
 
- * **Parameters:** `condition` — `String` — - the Condition to be added
+This function adds a new bound to a variable.
 
-## `addBound(upperBound, lowerBound, variable)`
+* **Parameters:** 
+  * `upperBound` — the upper bound for the variable.
+  * `lowerBound` — the lower bound for the variable.
+  * `variable` — the variable to which the bound applies.
 
-Add new Bound
+### `addConstraint()`
 
- * **Parameters:**
-   * `upperBound` — Upper Bound
-   * `lowerBound` — Lower Bound
-   * `variable` — the Variable
+This function adds a new constraint to the list of constraints for the optimization problem.
 
-## `addConstraint()`
+### `removeConstraint(id)`
 
-Action to add a new constraint to the list of constraints
+This function removes a constraint by its ID.
 
-## `removeConstraint(id)`
+* **Parameters:** 
+  * `id` — the ID of the constraint to be removed.
 
-removes the Constraint by ID
+### `setObjectiveFunction(objectiveFunc)`
 
- * **Parameters:** `id` — ID of the Constraint to be deleted
+This function sets a new objective function for the optimization problem.
 
-## `setObjectiveFunction(objectiveFunc)`
+* **Parameters:** 
+  * `objectiveFunc` — the new objective function to set.
 
-Setter for the Objectivefuction
+### `updateConstraint(id, content)`
 
- * **Parameters:** `objectiveFunc` — new objective function
+This function updates the content of an existing constraint based on its ID.
 
-## `updateConstraint(id, content)`
+* **Parameters:** 
+  * `id` — the ID of the constraint to update.
+  * `content` — the new content to set for the constraint.
 
-Updates the Constraint of the given Constraint
+### `deleteConstraint()`
 
- * **Parameters:**
-   * `id` — the ID of the Constraint to be updated
-   * `content` — - the new content
-
-## `deleteConstraint()`
-
-Deletes the Constraint on the stack
-
+This function deletes the constraint that is currently at the top of the stack.
